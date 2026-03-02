@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TouriMech (Tourism with Mechanism) - Global Support</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="home-top">
+
+    <!-- Navbar -->
+    <nav class="navbar glass-effect">
+        <div class="logo">
+            <i class="fa-solid fa-earth-americas logo-icon"></i>
+            <span>Touri<span class="highlight">Mech</span> <span
+                    style="font-size: 0.55em; font-weight: 500; opacity: 0.8; margin-left: 0.3rem;">(Tourism with
+                    Mechanism)</span></span>
+        </div>
+
+        <!-- Search Filters Navbar -->
+        <div class="nav-filters">
+            <button class="filter-tab active" data-filter="mechanic"><i class="fa-solid fa-wrench"></i>
+                Nearby Mechanics</button>
+            <button class="filter-tab" data-filter="tourism"><i class="fa-solid fa-mountain-sun"></i> Tourist
+                Place</button>
+            <button class="filter-tab" data-filter="hotel"><i class="fa-solid fa-hotel"></i> Nearby Hotels</button>
+            <button class="filter-tab" data-filter="resthouse"><i class="fa-solid fa-house-chimney"></i> Nearby Rest
+                Houses</button>
+            <button class="filter-tab" data-filter="guesthouse"><i class="fa-solid fa-bed"></i> Nearby Guest
+                Houses</button>
+            <button class="filter-tab" data-filter="fuel"><i class="fa-solid fa-gas-pump"></i> Nearby Fuel
+                Pumps</button>
+            <button class="filter-tab" data-filter="tyre"><i class="fa-solid fa-car-side"></i> Nearby Tyre
+                Shops</button>
+            <button class="filter-tab" data-filter="food"><i class="fa-solid fa-burger"></i> Food Delivery on
+                Spot</button>
+            <button class="filter-tab" style="border-color: var(--accent-secondary); color: var(--accent-primary);"
+                onclick="alert('Feature coming soon: Save your route, visited places, and calculate total trip distance!')"><i
+                    class="fa-solid fa-route"></i> Save Visited Places & Distance</button>
+        </div>
+
+        <div class="nav-auth">
+            <div class="auth-group">
+                <span class="auth-label">Mechanics</span>
+                <button class="btn btn-outline btn-sm">Login</button>
+                <button class="btn btn-primary btn-sm">Sign Up</button>
+            </div>
+            <div class="auth-group owner-auth">
+                <span class="auth-label">Tourists</span>
+                <button class="btn btn-outline btn-sm">Login</button>
+                <button class="btn btn-glow btn-sm">Register</button>
+            </div>
+            <!-- Extra Nav Links -->
+            <div class="nav-extra-links">
+                <a href="#home-top" class="nav-extra-tab home-tab" id="homeNavBtn">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                <a href="#faq-section" class="nav-extra-tab" id="faqNavBtn">
+                    <i class="fa-solid fa-circle-question"></i> FAQ
+                </a>
+                <a href="#contact-section" class="nav-extra-tab contact-tab" id="contactNavBtn">
+                    <i class="fa-solid fa-address-book"></i> Contact Us
+                </a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div> <!-- Uses bg.png -->
+
+        <!-- Custom Rainbow Branding -->
+        <div class="rainbow-container">
+            <div class="rainbow-text shining-text">A Project of Baba and Babies Developers</div>
+        </div>
+
+        <div class="floating-issues-panel">
+            <button class="issue-tab-sm" onclick="highlightFilter('mechanic', 'engine')">
+                <div class="issue-icon-sm"><i class="fa-solid fa-car-burst"></i></div>
+                <span>Engine Problem</span>
+            </button>
+            <button class="issue-tab-sm" onclick="highlightFilter('fuel')">
+                <div class="issue-icon-sm"><i class="fa-solid fa-gas-pump"></i></div>
+                <span>Need Fuel</span>
+            </button>
+            <button class="issue-tab-sm" onclick="highlightFilter('tyre')">
+                <div class="issue-icon-sm"><i class="fa-solid fa-gear"></i></div>
+                <span>Issue with Tyre</span>
+            </button>
+            <button class="issue-tab-sm" style="border-color: #0ea5e9;"
+                onclick="alert('Weather Forecast: Clear skies, 24°C perfectly suitable for travel!')">
+                <div class="issue-icon-sm" style="color: #0ea5e9; background: rgba(14, 165, 233, 0.1);"><i
+                        class="fa-solid fa-cloud-sun"></i></div>
+                <span>Weather</span>
+            </button>
+            <button class="issue-tab-sm" style="border-color: #3b82f6;"
+                onclick="alert('Emergency Alert Sent! Someone nearby is bringing water.')">
+                <div class="issue-icon-sm" style="color: #3b82f6; background: rgba(59, 130, 246, 0.1);"><i
+                        class="fa-solid fa-glass-water"></i></div>
+                <span>Need Water</span>
+            </button>
+            <button class="issue-tab-sm" style="border-color: var(--accent-danger);"
+                onclick="alert('Emergency Numbers:\nPolice: 15\nAmbulance: 115\nHighway Rescue: 130\nFire Brigade: 16')">
+                <div class="issue-icon-sm" style="color: var(--accent-danger); background: rgba(239, 68, 68, 0.1);"><i
+                        class="fa-solid fa-phone-volume"></i></div>
+                <span>Emergency Nos</span>
+            </button>
+            <button class="issue-tab-sm panic-btn-sm"
+                onclick="alert('PANIC ALERT TRIGGERED! Emergency services and nearby responders have been notified of your location.')">
+                <div class="issue-icon-sm"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <span>PANIC ALERT</span>
+            </button>
+        </div>
+        <!-- Removed global overlay to keep background clear -->
+
+        <div class="hero-content">
+            <div class="hero-text-glass fade-in-up">
+                <div class="badge fade-in-up">Global Tourism & Roadside Assistance</div>
+                <h1 class="fade-in-up delay-1">Explore the World, <span class="gradient-text">Worry-Free</span>.</h1>
+                <p class="fade-in-up delay-2">We seamlessly connect tourists with breathtaking destinations, hotels, and
+                    crucial roadside assistance. Don't let a breakdown ruin your adventure.</p>
+            </div>
+
+            <!-- Removed inline quick issues block; moved to floating panel -->
+
+            <div class="hero-actions fade-in-up delay-3">
+                <button class="btn btn-glow btn-large" id="findMechanicBtn">
+                    <i class="fa-solid fa-location-crosshairs"></i> Find Nearby Assistance
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Map & Results Section -->
+    <section id="map-section" class="app-container">
+        <div class="app-header">
+            <h2>Explore <span id="currentCategoryTitle" class="highlight">Mechanics</span> Nearby</h2>
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <span id="locationStatus">Waiting for location...</span>
+            </div>
+        </div>
+
+        <div class="app-layout">
+            <!-- Sidebar / List -->
+            <aside class="mechanics-list glass-effect" id="mechanicsList">
+                <div class="list-placeholder">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                    <p>Click "Find Nearby Assistance" to discover selected services around you.</p>
+                </div>
+                <!-- Dynamic cards will be rendered here -->
+            </aside>
+
+            <!-- Map Container -->
+            <main class="map-container glass-effect">
+                <!-- Globe Placeholder -->
+                <div id="globeOverlay" class="globe-overlay">
+                    <div class="globe-graphic">
+                        <div class="globe-pulse"></div>
+                        <div class="globe-ring"></div>
+                        <i class="fa-solid fa-earth-americas globe-icon"></i>
+                    </div>
+                    <h3>Your Journey Awaits</h3>
+                    <p>Select an issue and locate help near you.</p>
+                </div>
+
+                <div id="map"></div>
+                <!-- Overlay loader -->
+                <div class="map-overlay" id="mapOverlay">
+                    <div class="loader"></div>
+                    <p>Locating you...</p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq-section" class="info-section faq-section">
+        <div class="section-inner">
+            <div class="section-badge"><i class="fa-solid fa-circle-question"></i> Help Center</div>
+            <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            <p class="section-subtitle">Everything you need to know about TouriMech — quick answers for travelers and
+                service providers.</p>
+
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-map-location-dot faq-q-icon"></i> How do I find a nearby
+                            mechanic?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Simply click the <strong>"Find Nearby Assistance"</strong> button on the home screen. Allow
+                            location access and TouriMech will instantly show all verified mechanics within your area on
+                            the live map.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-hotel faq-q-icon"></i> Can I book hotels through TouriMech?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Use the <strong>Nearby Hotels</strong> tab to discover hotels, rest houses, and guest
+                            houses close to your current GPS location. Listings show ratings, distance, and contact
+                            information.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-triangle-exclamation faq-q-icon" style="color:#ef4444"></i> What
+                            does the Panic Alert do?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The <strong>Panic Alert</strong> immediately broadcasts your GPS coordinates to nearby
+                            registered responders and emergency services. It is intended for genuine emergencies only —
+                            please do not test it unnecessarily.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-gas-pump faq-q-icon"></i> What if I run out of fuel on a
+                            highway?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Select the <strong>Nearby Fuel Pumps</strong> tab to find the closest fuel stations. If you
+                            are stranded, use the <em>Need Fuel</em> quick issue button to send an alert and request
+                            emergency fuel delivery.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-wrench faq-q-icon"></i> How do mechanics register on
+                            TouriMech?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Mechanics can click <strong>Sign Up</strong> in the Mechanics section on the top navigation.
+                            After completing registration and identity verification, your workshop will appear on the
+                            map for travelers to find.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-burger faq-q-icon"></i> Is food delivery available at my
+                            location?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Use the <strong>Food Delivery on Spot</strong> tab to see restaurants that can deliver to
+                            your current GPS pinpoint — even on roadside or travel stops. Coverage depends on your
+                            region.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fa-solid fa-shield-halved faq-q-icon"></i> Is my location data kept
+                            private?</span>
+                        <i class="fa-solid fa-chevron-down faq-arrow"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. Your GPS data is used <em>only</em> to find nearby services in real-time and is
+                            never stored on our servers or shared with third parties without your explicit consent.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact-section" class="info-section contact-section">
+        <div class="section-inner">
+            <div class="section-badge"><i class="fa-solid fa-address-book"></i> Get In Touch</div>
+            <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+            <p class="section-subtitle">We&apos;re here for travelers and service partners 24/7. Reach us on any channel
+                below.</p>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#059669,#10b981);">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3>Phone</h3>
+                    <p>+92-300-TOURIMECH</p>
+                    <p class="contact-note">Mon – Fri, 9am – 6pm PKT</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#0ea5e9,#0369a1);">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>support@tourimech.com</p>
+                    <p class="contact-note">Response within 24 hours</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#25D366,#128C7E);">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>+92-300-TOURIMECH</p>
+                    <p class="contact-note">Available 24/7 for emergencies</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#1877F2,#0d5dbf);">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <p>fb.com/TouriMech</p>
+                    <p class="contact-note">Messages &amp; community support</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#E1306C,#833AB4);">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>@TouriMech</p>
+                    <p class="contact-note">Stories, tips &amp; travel updates</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#1DA1F2,#0d7ab5);">
+                        <i class="fa-brands fa-twitter"></i>
+                    </div>
+                    <h3>Twitter / X</h3>
+                    <p>@TouriMech</p>
+                    <p class="contact-note">Live alerts &amp; travel news</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#FF0000,#cc0000);">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <h3>YouTube</h3>
+                    <p>TouriMech Official</p>
+                    <p class="contact-note">Tutorials &amp; feature walkthroughs</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon-wrap" style="background: linear-gradient(135deg,#f59e0b,#b45309);">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3>Head Office</h3>
+                    <p>Islamabad, Pakistan</p>
+                    <p class="contact-note">Visit by appointment only</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 TouriMech (Tourism with Mechanism). Dedicated to explorers and rescuers.</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
